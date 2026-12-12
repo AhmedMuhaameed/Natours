@@ -21,7 +21,11 @@ const connectDB = () =>
     .catch((err) => {
       console.log('db connection failed, retrying in 5s....');
       console.log(err.name, err.message);
-      if (err.reason) console.log('reason:', JSON.stringify(err.reason));
+      if (err.reason && err.reason.servers) {
+        err.reason.servers.forEach((server, host) =>
+          console.log(host, server.error ? server.error.message : server.type)
+        );
+      }
       setTimeout(connectDB, 5000);
     });
 connectDB();
