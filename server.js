@@ -10,14 +10,23 @@ process.on('uncaughtException', (err) => {
 
 dotenv.config({ path: './config.env' });
 const DB = process.env.DATABASE.replace('<PASSWORD>', process.env.DATABASE_PASSWORD);
-mongoose
-  .connect(DB, {
-    useNewUrlParser: true,
-    useCreateIndex: true,
-    useFindAndModify: false,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log('db connection successful !'));
+// Retry the DB connection instead of letting a failed first attempt
+// become an unhandled rejection that shuts the whole server down.
+const connectDB = () =>
+  mongoose
+    .connect(DB, {
+      useNewUrlParser: true,
+      useCreateIndex: true,
+      useFindAndModify: false,
+      useUnifiedTopology: true,
+    })
+    .then(() => console.log('db connection successful !'))
+    .catch((err) => {
+      console.log('db connection failed, retrying in 5s....');
+      console.log(err.name, err.message);
+      setTimeout(connectDB, 5000);
+    });
+connectDB();
 //  start Server
 const port = process.env.PORT || 3000;
 const server = app.listen(port, () => {
