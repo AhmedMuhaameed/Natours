@@ -82,7 +82,7 @@ reviewSchema.post('save', function () {
 //this will fix that pass data from pre middleware to post middleware
 
 reviewSchema.pre(/^findOneAnd/, async function (next) {
-  this.r = await this.findOne();
+  this.r = await this.clone().findOne();
   next();
 });
 reviewSchema.post(/^findOneAnd/, async function () {

@@ -9,21 +9,19 @@ process.on('uncaughtException', (err) => {
 });
 
 dotenv.config({ path: './config.env' });
+// Keep Mongoose 5's query filtering behaviour (and silence the Mongoose 6 notice).
+mongoose.set('strictQuery', true);
 const DB = process.env.DATABASE.replace('<PASSWORD>', process.env.DATABASE_PASSWORD);
 // Retry the DB connection instead of letting a failed first attempt
 // become an unhandled rejection that shuts the whole server down.
 const connectDB = () =>
   mongoose
-    .connect(DB, {
-      useNewUrlParser: true,
-      useCreateIndex: true,
-      useFindAndModify: false,
-      useUnifiedTopology: true,
-    })
+    .connect(DB)
     .then(() => console.log('db connection successful !'))
     .catch((err) => {
       console.log('db connection failed, retrying in 5s....');
       console.log(err.name, err.message);
+      if (err.reason) console.log('reason:', JSON.stringify(err.reason));
       setTimeout(connectDB, 5000);
     });
 connectDB();
