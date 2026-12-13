@@ -1593,10 +1593,24 @@ body {
     padding: 2rem;
   }
 
+  .nav--tours {
+    margin-bottom: 1.2rem;
+  }
+
+  /* Log in / Sign up (or Logout / profile) stay on one line */
   .nav--user {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
+  }
+
+  .nav--user .nav__el:not(:last-child) {
+    margin-right: 2.5rem;
+    margin-bottom: 0;
   }
 
   /* Overview cards: one per row */
