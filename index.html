@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Natours responsive check</title>
-<style>body{font:14px sans-serif;margin:10px;background:#ddd}iframe{border:0;background:#fff;display:block}#r{white-space:pre;font:13px monospace;background:#fff;padding:8px;margin-bottom:10px}</style>
+<style>body{font:14px sans-serif;margin:10px;background:#ddd}iframe{border:0;background:#fff;display:inline-block;vertical-align:top;margin-right:20px}#r{white-space:pre;font:13px monospace;background:#fff;padding:8px;margin-bottom:10px}</style>
 </head><body><div id="r">running…</div><div id="f"></div>
 <script>
 const q = new URLSearchParams(location.search);
 const pages = (q.get('p') || 'overview,tour,login,signup,account,error').split(',');
 const widths = (q.get('w') || '375,768,1280').split(',').map(Number);
-const v = q.get('v') || 'after';
+const vs = (q.get('v') || 'after').split(',');
 const show = q.get('show') === '1';
 const out = [];
 const box = document.getElementById('f');
-function check(p, w) {
+function check(p, w, v) {
   return new Promise((res) => {
     const f = document.createElement('iframe');
     f.width = w; f.height = q.get('h') || 900; f.src = `${v}/${p}.html`;
@@ -33,5 +33,5 @@ function check(p, w) {
     }, Number(q.get('wait') || 2500));
   });
 }
-(async () => { for (const p of pages) for (const w of widths) await check(p, w); document.getElementById('r').textContent = out.join('\n') + '\nDONE'; })();
+(async () => { for (const p of pages) for (const w of widths) for (const v of vs) await check(p, w, v); document.getElementById('r').textContent = out.join('\n') + '\nDONE'; })();
 </script></body></html>
