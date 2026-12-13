@@ -1323,3 +1323,427 @@ body {
   -webkit-transform: translateY(-2px);
   transform: translateY(-2px);
 }
+/* ==========================================================================
+   RESPONSIVE LAYOUT
+   Desktop (wider than 1200px) keeps the original design. Below that the
+   layout steps down at 1200px, 900px (tablets) and 600px (phones).
+   ========================================================================== */
+
+/* ---------- up to 1200px: smaller laptops ---------- */
+@media only screen and (max-width: 75em) {
+  html {
+    font-size: 56.25%; /* 1rem = 9px */
+  }
+
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 6rem;
+    max-width: 90rem;
+  }
+
+}
+
+/* ---------- up to 1000px: header stacks ---------- */
+@media only screen and (max-width: 62.5em) {
+  .header {
+    height: auto;
+    padding: 2rem 3rem;
+  }
+
+  .nav--tours,
+  .nav--user {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+  }
+}
+
+/* ---------- up to 900px: tablets ---------- */
+@media only screen and (max-width: 56.25em) {
+  :root {
+    --section-rotate: 12vw;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .main {
+    padding: 6rem 4rem;
+  }
+
+  .alert {
+    padding: 1.6rem 4rem;
+    width: 90%;
+  }
+
+  /* Tour page: hero */
+  .section-header {
+    height: 60vw;
+    min-height: 40rem;
+  }
+
+  .heading-box {
+    top: 40%;
+    bottom: auto;
+    width: 90%;
+  }
+
+  .heading-primary {
+    font-size: 4rem;
+    width: 100%;
+  }
+
+  .heading-box__group {
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  /* Tour page: quick facts + description stack */
+  .section-description {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .section-description > * {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    padding: 0 6rem;
+  }
+
+  .overview-box {
+    padding-top: calc(var(--section-rotate) + 6rem);
+    padding-bottom: 6rem;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+  }
+
+  .overview-box > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: 4rem;
+    width: 100%;
+  }
+
+  .overview-box__group:not(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .description-box {
+    padding-top: 6rem;
+    padding-bottom: calc(var(--section-rotate) + 6rem);
+  }
+
+  .section-map {
+    height: 60rem;
+  }
+
+  /* Tour page: call to action, pictures move above the text */
+  .section-cta {
+    padding: calc(10rem + var(--section-rotate)) 3rem 8rem;
+  }
+
+  .cta {
+    padding: 22rem 4rem 6rem;
+    text-align: center;
+  }
+
+  .cta__img {
+    top: 4rem;
+    left: 50%;
+  }
+
+  .cta__img--logo {
+    -webkit-transform: translate(-115%, 0);
+    transform: translate(-115%, 0);
+  }
+
+  .cta__img--1 {
+    -webkit-transform: translate(-50%, 0) scale(0.97);
+    transform: translate(-50%, 0) scale(0.97);
+  }
+
+  .cta__img--2 {
+    -webkit-transform: translate(15%, 0) scale(0.94);
+    transform: translate(15%, 0) scale(0.94);
+  }
+
+  .cta__content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+    grid-gap: 2rem;
+    justify-items: center;
+  }
+
+  .cta__content .span-all-rows {
+    grid-row: auto;
+    margin-top: 1.5rem;
+  }
+
+  /* Account page: menu goes on top */
+  .user-view {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .user-view__menu {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    padding: 2rem 2rem;
+  }
+
+  .side-nav {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+
+  .side-nav li {
+    margin: 0.5rem 0;
+    border-left: none !important;
+    border-bottom: 3px solid transparent;
+  }
+
+  .side-nav--active,
+  .side-nav li:hover {
+    border-left: none !important;
+    border-bottom: 3px solid #fff !important;
+  }
+
+  .side-nav--active a,
+  .side-nav a:hover,
+  .side-nav a:active {
+    -webkit-transform: none;
+    transform: none;
+  }
+
+  .side-nav a:link,
+  .side-nav a:visited {
+    padding: 1rem 2rem;
+  }
+
+  .side-nav svg {
+    margin-right: 1rem;
+  }
+
+  .admin-nav {
+    margin-top: 2rem;
+  }
+
+  .admin-nav__heading {
+    margin: 0 2rem 1rem;
+    text-align: center;
+  }
+
+  .user-view__content {
+    padding: 6rem 0;
+  }
+
+  .user-view__form-container {
+    padding: 0 6rem;
+  }
+
+  /* Footer links wrap instead of running off the screen */
+  .footer {
+    padding: 5rem 3rem 3rem;
+  }
+
+  .footer__nav {
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+
+  .footer__nav li {
+    margin: 0.5rem 1rem;
+  }
+}
+
+/* ---------- up to 600px: phones ---------- */
+@media only screen and (max-width: 37.5em) {
+  html {
+    font-size: 50%; /* 1rem = 8px */
+  }
+
+  .main {
+    padding: 4rem 2rem;
+  }
+
+  .header {
+    padding: 2rem;
+  }
+
+  .nav--tours {
+    margin-bottom: 1.2rem;
+  }
+
+  /* Log in / Sign up (or Logout / profile) stay on one line */
+  .nav--user {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+
+  .nav--user .nav__el:not(:last-child) {
+    margin-right: 2.5rem;
+    margin-bottom: 0;
+  }
+
+  /* Overview cards: one per row */
+  .card-container {
+    grid-template-columns: 1fr;
+    grid-gap: 4rem;
+    max-width: 50rem;
+  }
+
+  .card__details,
+  .card__footer {
+    padding: 2.5rem 2.5rem;
+  }
+
+  /* Tour page */
+  .section-header {
+    height: 58rem;
+    min-height: 0;
+  }
+
+  .heading-primary {
+    font-size: 3.5rem;
+    line-height: 1.6;
+  }
+
+  .heading-box__group {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .heading-box__detail:not(:last-child) {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  .section-description > * {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .overview-box > div {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-box__group:not(:last-child) {
+    margin-bottom: 5rem;
+  }
+
+  .overview-box__detail {
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .section-pictures {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .picture-box__img {
+    height: 30rem;
+  }
+
+  .picture-box__img--1,
+  .picture-box__img--2,
+  .picture-box__img--3 {
+    padding: 0;
+  }
+
+  /* The map script keeps 200px top / 150px bottom padding around the
+     stops, so the map needs at least ~400px of height to fit them. */
+  .section-map {
+    height: 60rem;
+  }
+
+  .reviews__card {
+    width: 28rem;
+    padding: 3rem;
+  }
+
+  .section-cta {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .cta {
+    padding: 18rem 2.5rem 5rem;
+  }
+
+  .cta__img {
+    height: 11rem;
+    width: 11rem;
+  }
+
+  .cta__img--logo {
+    padding: 1.5rem;
+  }
+
+  .cta .btn {
+    white-space: normal;
+  }
+
+  /* Forms */
+  .login-form {
+    padding: 4rem 2.5rem;
+  }
+
+  .user-view__form-container {
+    padding: 0 2.5rem;
+  }
+
+  .form__photo-upload {
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+
+  .form__group.right .btn {
+    width: 100%;
+  }
+
+  /* Error page */
+  .error {
+    width: 90%;
+  }
+
+  .heading-secondary--error {
+    font-size: 2.75rem;
+  }
+
+  .error__msg {
+    font-size: 2rem;
+  }
+}
