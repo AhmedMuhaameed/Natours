@@ -1613,8 +1613,8 @@ body {
 
   /* Tour page */
   .section-header {
-    height: 75vh;
-    min-height: 45rem;
+    height: 58rem;
+    min-height: 0;
   }
 
   .heading-primary {
